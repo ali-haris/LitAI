@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #F2F2F7;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #F2F2F7;
+    --bg-elevated: #FFFFFF;
+
+    --text-primary: #000000;
+    --text-secondary: #3C3C43CC;
+    --text-tertiary: #3C3C4399;
+    --text-quaternary: #3C3C4366;
+
+    --accent: #007AFF;
+    --accent-green: #34C759;
+    --accent-orange: #FF9500;
+    --accent-red: #FF3B30;
+    --accent-purple: #AF52DE;
+    --accent-indigo: #5856D6;
+
+    --separator: #3C3C4325;
+    --fill-primary: #7878801A;
+    --fill-secondary: #78788012;
+    --fill-tertiary: #7676800D;
+    
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: rgba(0, 0, 0, 0.04);
+  }
+
+  html.dark {
+    --bg-primary: #070708;
+    --bg-secondary: #131316;
+    --bg-tertiary: #1E1E22;
+    --bg-elevated: #16161B;
+
+    --text-primary: #FFFFFF;
+    --text-secondary: #EBEBF599;
+    --text-tertiary: #EBEBF566;
+    --text-quaternary: #EBEBF533;
+
+    --accent: #0A84FF;
+    --accent-green: #30D158;
+    --accent-orange: #FF9F0A;
+    --accent-red: #FF453A;
+    --accent-purple: #BF5AF2;
+    --accent-indigo: #5E5CE6;
+
+    --separator: #54545866;
+    --fill-primary: #7878803D;
+    --fill-secondary: #7878802E;
+    --fill-tertiary: #7676801F;
+    
+    --glass-bg: rgba(19, 19, 22, 0.45);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: rgba(0, 0, 0, 0.3);
+  }
+
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans antialiased overflow-x-hidden;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+}
+
+/* Glassmorphism System */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 40px -10px var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 45px -15px var(--glass-shadow);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .glass-input {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.glass-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.15);
+}
+
+.dark .glass-input:focus {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* Gradient liquid text styles */
+.text-gradient-liquid {
+  background: linear-gradient(135deg, #007AFF 0%, #AF52DE 50%, #FF2D55 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.dark .text-gradient-liquid {
+  background: linear-gradient(135deg, #0A84FF 0%, #BF5AF2 50%, #FF375F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Liquid Blobs Background Animation */
+@keyframes floatBlob1 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes floatBlob2 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(-40px, 40px) scale(1.15); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes floatBlob3 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  40% { transform: translate(50px, 30px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.liquid-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .liquid-blob {
+  opacity: 0.22;
+}
+
+.blob-blue {
+  background: radial-gradient(circle, #0A84FF 0%, rgba(10, 132, 255, 0) 70%);
+  width: 450px;
+  height: 450px;
+  animation: floatBlob1 25s infinite ease-in-out;
+}
+
+.blob-purple {
+  background: radial-gradient(circle, #BF5AF2 0%, rgba(191, 90, 242, 0) 70%);
+  width: 500px;
+  height: 500px;
+  animation: floatBlob2 30s infinite ease-in-out;
+}
+
+.blob-pink {
+  background: radial-gradient(circle, #FF375F 0%, rgba(255, 55, 95, 0) 70%);
+  width: 400px;
+  height: 400px;
+  animation: floatBlob3 22s infinite ease-in-out;
+}
+
+/* Background container */
+.liquid-bg-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-bg-blobs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Markdown / Study Guide Styling */
+.prose h1, .prose h2, .prose h3, .prose h4 {
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose h1 { font-size: 1.5rem; }
+.prose h2 { font-size: 1.3rem; border-b: 1px solid var(--separator); padding-bottom: 0.25rem; }
+.prose h3 { font-size: 1.1rem; }
+.prose p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.prose ul, .prose ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.prose ul {
+  list-style-type: disc;
+}
+.prose ol {
+  list-style-type: decimal;
+}
+.prose li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.prose blockquote {
+  border-left: 4px solid var(--accent);
+  padding-left: 1rem;
+  color: var(--text-tertiary);
+  font-style: italic;
+  margin: 1rem 0;
+}
+.prose strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.prose code {
+  background: var(--fill-primary);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: monospace;
+}
